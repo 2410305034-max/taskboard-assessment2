@@ -1,0 +1,60 @@
+ASSESSMENT 2 - FULL STACK DEPLOYMENT (TASKBOARD)
+Separate project folder: assessment2
+Assessment 1 is untouched in: assessment1
+
+LOCAL CHECK
+  Backend:
+    cd assessment2\backend
+    npm install
+    npm start
+    -> http://localhost:5000/api/health should return JSON
+
+  Frontend (second terminal, from assessment2 folder):
+    copy .env.example .env
+    Edit .env and set VITE_API_URL=http://localhost:5000/api
+    npm install
+    npm run build
+    npm run dev
+
+1. CREATE A SEPARATE PUBLIC GITHUB REPOSITORY
+   - Use a NEW repository for Assessment 2, not the Assessment 1 repository.
+   - Example name: taskboard-assessment2.
+   - Copy the repository URL (https://github.com/<owner>/<repo>.git).
+
+2. PUSH THIS FOLDER ONLY
+   From assessment2:
+     git init
+     git add .
+     git commit -m "Add TaskBoard full stack app for assessment 2"
+     git branch -M main
+     git remote add origin https://github.com/<owner>/<repo>.git
+     git push -u origin main
+   Use git remote set-url origin <url> if a remote already exists.
+
+3. DEPLOY BACKEND ON RENDER
+   - New Web Service -> connect the Assessment 2 repository.
+   - Root Directory: backend
+   - Runtime: Node
+   - Build command: npm install
+   - Start command: npm start
+   - Render injects PORT automatically; server.js uses process.env.PORT || 5000.
+   - Deploy, then open https://<service>.onrender.com/api/health to verify.
+
+4. DEPLOY FRONTEND ON VERCEL
+   - Import the Assessment 2 repository.
+   - Framework preset: Vite
+   - Root Directory: ./
+   - Build command: npm run build
+   - Output directory: dist
+   - Environment variable: VITE_API_URL = https://<service>.onrender.com/api
+   - Redeploy after adding the variable, because Vite embeds it at build time.
+
+5. TEST THE LIVE APP
+   - Header badge should say "Live API".
+   - Add, complete, reopen, filter and delete tasks.
+   - Confirm the Network tab calls the Render URL, not localhost.
+
+6. SUBMIT
+   - Vercel Frontend Link: https://<project>.vercel.app
+   - Render Backend Link: https://<service>.onrender.com
+   - GitHub Repository Link: https://github.com/<owner>/<repo>
