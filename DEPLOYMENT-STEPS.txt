@@ -1,4 +1,5 @@
 ASSESSMENT 2 - FULL STACK DEPLOYMENT (TASKBOARD)
+
 Separate project folder: assessment2
 Assessment 1 is untouched in: assessment1
 
@@ -16,45 +17,33 @@ LOCAL CHECK
     npm run build
     npm run dev
 
-1. CREATE A SEPARATE PUBLIC GITHUB REPOSITORY
-   - Use a NEW repository for Assessment 2, not the Assessment 1 repository.
-   - Example name: taskboard-assessment2.
-   - Copy the repository URL (https://github.com/<owner>/<repo>.git).
+1. GITHUB REPOSITORY
+   Repository: https://github.com/2410305034-max/taskboard-assessment2
+   This is a NEW public repository for Assessment 2, not the Assessment 1 repository.
 
-2. PUSH THIS FOLDER ONLY
-   From assessment2:
-     git init
-     git add .
-     git commit -m "Add TaskBoard full stack app for assessment 2"
-     git branch -M main
-     git remote add origin https://github.com/<owner>/<repo>.git
-     git push -u origin main
-   Use git remote set-url origin <url> if a remote already exists.
+   To clone:
+     git clone https://github.com/2410305034-max/taskboard-assessment2.git
+     cd taskboard-assessment2
+     npm install
 
-3. DEPLOY BACKEND ON RENDER
-   - New Web Service -> connect the Assessment 2 repository.
-   - Root Directory: backend
-   - Runtime: Node
-   - Build command: npm install
-   - Start command: npm start
-   - Render injects PORT automatically; server.js uses process.env.PORT || 5000.
-   - Deploy, then open https://<service>.onrender.com/api/health to verify.
-
-4. DEPLOY FRONTEND ON VERCEL
-   - Import the Assessment 2 repository.
+2. VERCEL DEPLOYMENT (FRONTEND + API)
+   - Import the repository into Vercel.
    - Framework preset: Vite
    - Root Directory: ./
    - Build command: npm run build
    - Output directory: dist
-   - Environment variable: VITE_API_URL = https://<service>.onrender.com/api
-   - Redeploy after adding the variable, because Vite embeds it at build time.
+   - Environment variable: VITE_API_URL = /api
+   - vercel.json routes /api/(.*) to api/index.js
+   - api/index.js exports the Express app from backend/app.js
+   - backend/server.js remains the local Node server.
 
-5. TEST THE LIVE APP
+3. LIVE LINKS
+   - App: https://taskboard-a2.vercel.app
+   - API health: https://taskboard-a2.vercel.app/api/health
+   - GitHub: https://github.com/2410305034-max/taskboard-assessment2
+
+4. TEST THE LIVE APP
    - Header badge should say "Live API".
    - Add, complete, reopen, filter and delete tasks.
-   - Confirm the Network tab calls the Render URL, not localhost.
-
-6. SUBMIT
-   - Vercel Frontend Link: https://<project>.vercel.app
-   - Render Backend Link: https://<service>.onrender.com
-   - GitHub Repository Link: https://github.com/<owner>/<repo>
+   - Network tab should call same-origin /api paths, not localhost.
+   - Both the app and API health link open without login.
