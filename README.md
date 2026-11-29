@@ -56,7 +56,8 @@ taskboard-assessment2/
 ├── package.json                  Frontend scripts and dependencies
 ├── package-lock.json             Frontend dependency lockfile
 ├── README.md                     Project documentation
-├── vercel.json                   Routes /api/* to the serverless function
+├── render.yaml                   Render Web Service config for the backend
+├── vercel.json                   Routes /api/* to the serverless fallback
 └── vite.config.js                Vite and React plugin configuration
 ```
 
@@ -93,7 +94,8 @@ Locally, `backend/server.js` starts `backend/app.js` on port `5000`, and `.env` 
 | Routing | `src/useHashRoute.js` | Reads `#/dashboard`, `#/tasks`, `#/about`, and `#/contact`. |
 | Backend app | `backend/app.js`, `backend/data/tasks.js` | Express routes, validation, statistics, and seed tasks. |
 | Local server | `backend/server.js` | Starts the same Express app for development on port 5000. |
-| Deployment wiring | `api/index.js`, `vercel.json` | Serves the Express app as a Vercel serverless function. |
+| Deployment wiring | `api/index.js`, `vercel.json` | Serves the Express app as the Vercel serverless fallback. |
+| Render backend | `render.yaml`, `backend/server.js` | Defines the separate Render Web Service for the Express API. |
 
 ## Local Development
 
