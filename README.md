@@ -9,6 +9,17 @@ TaskBoard is a separate full-stack project created only for Assessment 2. Assess
 - Hosting: Vercel (frontend and serverless API)
 - Repository: separate public GitHub repository for Assessment 2
 
+## Pages
+
+| Route | Page | Purpose |
+| --- | --- | --- |
+| `#/dashboard` | Dashboard | Shows live API counts, completion progress, and recent tasks. |
+| `#/tasks` | Tasks | Full task manager: add, filter, complete, reopen, and delete tasks. |
+| `#/about` | About | Explains the frontend, API, and deployment split. |
+| `#/contact` | Contact | Collects the GitHub, API health, and live app links for reviewers. |
+
+Navigation uses hash routes, so no routing library is required. All pages share the same `App` state and the same Express API.
+
 ## Folder
 
 ```text
@@ -22,7 +33,9 @@ assessment2
     server.js           Local Node server
   src/
     api.js              Fetch helper using VITE_API_URL
-    components/         TaskForm, FilterBar, TaskList
+    components/         SiteHeader, TaskForm, FilterBar, TaskList
+    pages/              Dashboard, TasksPage, About, Contact
+    useHashRoute.js     Hash-based page routing
     App.jsx
     styles.css
   .env.example
@@ -114,6 +127,7 @@ npm install
 ## Testing Checklist
 
 - `npm run build` succeeds.
+- All four hash routes open: `#/dashboard`, `#/tasks`, `#/about`, `#/contact`.
 - `/api/health` returns JSON.
 - Vercel page badge says `Live API`.
 - Add, complete, reopen, filter and delete all work through the API.
