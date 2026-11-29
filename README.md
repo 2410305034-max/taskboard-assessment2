@@ -1,12 +1,12 @@
 # TaskBoard - Full Stack Task Manager (Assessment 2)
 
-TaskBoard is a separate full-stack project created only for Assessment 2. Assessment 1 remains untouched in `neha\assessment1`. This app lets a user add tasks, filter them, mark them complete, delete them, and see live statistics. The React frontend and Express API are deployed together on Vercel at https://taskboard-a2.vercel.app.
+TaskBoard is a separate full-stack project created only for Assessment 2. Assessment 1 remains untouched in `neha\assessment1`. This app lets a user add tasks, filter them, mark them complete, delete them, and see live statistics. The React frontend is deployed on Vercel at https://taskboard-a2.vercel.app and the Express REST API is deployed separately on Render at https://taskboard-backend-zum2.onrender.com.
 
 ## Tech Stack
 
 - Frontend: React 19, Vite, HTML, CSS, JavaScript
 - Backend: Node.js, Express.js, CORS
-- Hosting: Vercel (frontend and serverless API)
+- Hosting: Vercel (React frontend), Render (Express REST API)
 - Repository: separate public GitHub repository for Assessment 2
 
 ## Pages
@@ -69,11 +69,12 @@ Browser
   │  React pages render from src/pages/
   │  src/api.js calls fetch(`${VITE_API_URL}/tasks...`)
   ▼
-Vercel route /api/*
-  │  vercel.json rewrites the request
+Render Web Service
+  │  https://taskboard-backend-zum2.onrender.com
+  │  render.yaml defines name, rootDir, build and start commands
   ▼
-api/index.js
-  │  exports the same Express app used locally
+backend/server.js
+  │  starts the Express app on the port Render provides
   ▼
 backend/app.js
   │  REST routes: /api/health, /api/stats, /api/tasks
@@ -81,7 +82,7 @@ backend/app.js
 In-memory tasks[]
 ```
 
-Locally, `backend/server.js` starts `backend/app.js` on port `5000`, and `.env` points `src/api.js` to `http://localhost:5000/api`. On Vercel, `VITE_API_URL=/api` keeps all browser requests on the same origin.
+Locally, `backend/server.js` starts `backend/app.js` on port `5000`, and `.env` points `src/api.js` to `http://localhost:5000/api`. In production, Vercel builds with `VITE_API_URL=https://taskboard-backend-zum2.onrender.com/api`, so all browser requests go to the Render API. `api/index.js` and `vercel.json` remain as a Vercel serverless fallback but are not the primary API host.
 
 ### What Each Area Owns
 
@@ -164,35 +165,45 @@ cd taskboard-assessment2
 npm install
 ```
 
-### Vercel (frontend + API)
+### Render (backend)
+
+1. Create a new Web Service from `https://github.com/2410305034-max/taskboard-assessment2`.
+2. Root Directory: `backend`.
+3. Build command: `npm install`.
+4. Start command: `npm start`.
+5. Health check path: `/api/health`.
+6. Environment variable: `NODE_ENV=production`.
+7. `render.yaml` in the repository stores the same service configuration.
+8. Backend URL: https://taskboard-backend-zum2.onrender.com
+9. API health check: https://taskboard-backend-zum2.onrender.com/api/health
+
+### Vercel (frontend)
 
 1. Import the Assessment 2 repository into Vercel.
 2. Framework preset: Vite.
 3. Root Directory: `./`.
 4. Build command: `npm run build`.
 5. Output directory: `dist`.
-6. Environment variable: `VITE_API_URL` = `/api` so browser requests stay on the same origin.
-7. `vercel.json` rewrites `/api/(.*)` to the serverless function `api/index.js`.
-8. `api/index.js` exports the Express app from `backend/app.js`; `backend/server.js` remains the local Node server.
-9. Production URL: https://taskboard-a2.vercel.app
-10. API health check: https://taskboard-a2.vercel.app/api/health
+6. Environment variable: `VITE_API_URL` = `https://taskboard-backend-zum2.onrender.com/api`.
+7. Vercel serves only the static React build; task data comes from Render.
+8. Production URL: https://taskboard-a2.vercel.app
 
 ## Testing Checklist
 
 - `npm run build` succeeds.
 - All four hash routes open: `#/dashboard`, `#/tasks`, `#/about`, `#/contact`.
-- `/api/health` returns JSON.
+- Render `/api/health` returns JSON.
 - Vercel page badge says `Live API`.
-- Add, complete, reopen, filter and delete all work through the API.
-- Browser Network tab shows requests to the same-origin `/api` path, never to localhost.
-- The frontend and `https://taskboard-a2.vercel.app/api/health` open without login.
+- Add, complete, reopen, filter and delete all work through the Render API.
+- Browser Network tab shows requests to `taskboard-backend-zum2.onrender.com`, never to localhost.
+- The frontend and https://taskboard-backend-zum2.onrender.com/api/health open without login.
 
 ## Submission Links
 
 - Live App: https://taskboard-a2.vercel.app
-- Live API Health: https://taskboard-a2.vercel.app/api/health
+- Render API Health: https://taskboard-backend-zum2.onrender.com/api/health
 - GitHub Repository: https://github.com/2410305034-max/taskboard-assessment2
 
 ## Viva Points
 
-Describe the two-tier architecture, the REST endpoints, how `VITE_API_URL=/api` keeps browser requests on the same Vercel origin, how `vercel.json` routes `/api/*` to the Express serverless function, and how the app reports API failure instead of silently using fake data. Mention that `backend/server.js` is used for local development while `api/index.js` reuses `backend/app.js` on Vercel.
+Describe the two-tier architecture, the REST endpoints, how `VITE_API_URL` points the Vercel build to the Render backend, how `render.yaml` defines the Web Service, and how the app reports API failure instead of silently using fake data. Mention that `backend/server.js` is used locally and on Render, while `api/index.js` with `vercel.json` is kept only as a fallback.

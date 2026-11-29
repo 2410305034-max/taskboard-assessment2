@@ -26,24 +26,34 @@ LOCAL CHECK
      cd taskboard-assessment2
      npm install
 
-2. VERCEL DEPLOYMENT (FRONTEND + API)
+2. RENDER DEPLOYMENT (BACKEND)
+   - Create a new Web Service from the GitHub repository above.
+   - Root Directory: backend
+   - Build command: npm install
+   - Start command: npm start
+   - Health check path: /api/health
+   - Environment variable: NODE_ENV = production
+   - render.yaml in the repository stores the same service configuration.
+   - Backend URL: https://taskboard-backend-zum2.onrender.com
+   - API health: https://taskboard-backend-zum2.onrender.com/api/health
+
+3. VERCEL DEPLOYMENT (FRONTEND)
    - Import the repository into Vercel.
    - Framework preset: Vite
    - Root Directory: ./
    - Build command: npm run build
    - Output directory: dist
-   - Environment variable: VITE_API_URL = /api
-   - vercel.json routes /api/(.*) to api/index.js
-   - api/index.js exports the Express app from backend/app.js
-   - backend/server.js remains the local Node server.
+   - Environment variable: VITE_API_URL = https://taskboard-backend-zum2.onrender.com/api
+   - Vercel serves only the React build; task data comes from Render.
+   - vercel.json and api/index.js remain as a fallback only.
 
-3. LIVE LINKS
+4. LIVE LINKS
    - App: https://taskboard-a2.vercel.app
-   - API health: https://taskboard-a2.vercel.app/api/health
+   - API health: https://taskboard-backend-zum2.onrender.com/api/health
    - GitHub: https://github.com/2410305034-max/taskboard-assessment2
 
-4. TEST THE LIVE APP
+5. TEST THE LIVE APP
    - Header badge should say "Live API".
    - Add, complete, reopen, filter and delete tasks.
-   - Network tab should call same-origin /api paths, not localhost.
-   - Both the app and API health link open without login.
+   - Network tab should call taskboard-backend-zum2.onrender.com, not localhost.
+   - Both the app and Render API health link open without login.

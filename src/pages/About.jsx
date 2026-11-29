@@ -7,11 +7,11 @@ const cards = [
   },
   {
     title: 'Express API',
-    text: 'REST endpoints create, read, update, and delete tasks. The same Express app runs locally and as a Vercel function.',
+    text: 'REST endpoints create, read, update, and delete tasks. The same Express app runs locally and as a Render Web Service.',
   },
   {
-    title: 'Single Vercel project',
-    text: 'Vite serves the static pages while vercel.json routes /api/* to the serverless API function.',
+    title: 'Two hosted projects',
+    text: 'Vercel serves the React pages while Render hosts the API at a separate public URL configured through VITE_API_URL.',
   },
 ]
 

@@ -6,8 +6,8 @@ const links = [
   },
   {
     label: 'API health',
-    value: '/api/health on the live deployment',
-    href: 'https://taskboard-a2.vercel.app/api/health',
+    value: '/api/health on the Render backend',
+    href: 'https://taskboard-backend-zum2.onrender.com/api/health',
   },
   {
     label: 'Live application',
