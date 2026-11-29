@@ -20,29 +20,80 @@ TaskBoard is a separate full-stack project created only for Assessment 2. Assess
 
 Navigation uses hash routes, so no routing library is required. All pages share the same `App` state and the same Express API.
 
-## Folder
+## Project Architecture
 
 ```text
-assessment2
-  api/
-    index.js            Serverless entry used by Vercel
-  backend/
-    app.js              Express app without listen()
-    data/tasks.js       Seed tasks
-    package.json        Backend dependencies and start script
-    server.js           Local Node server
-  src/
-    api.js              Fetch helper using VITE_API_URL
-    components/         SiteHeader, TaskForm, FilterBar, TaskList
-    pages/              Dashboard, TasksPage, About, Contact
-    useHashRoute.js     Hash-based page routing
-    App.jsx
-    styles.css
-  .env.example
-  README.md
-  DEPLOYMENT-STEPS.txt
-  vercel.json           Routes /api/* to the serverless function
+taskboard-assessment2/
+├── api/
+│   └── index.js                  Vercel serverless entry; exports the Express app
+├── backend/
+│   ├── app.js                    Express routes and middleware, without listen()
+│   ├── data/
+│   │   └── tasks.js              Seed task data
+│   ├── package.json              Backend scripts and dependencies
+│   ├── package-lock.json         Backend dependency lockfile
+│   └── server.js                 Local Node server; calls app.listen()
+├── src/
+│   ├── components/
+│   │   ├── FilterBar.jsx         All / Active / Done filter chips
+│   │   ├── SiteHeader.jsx        Brand, page navigation, API status badge
+│   │   ├── TaskForm.jsx          Add-task form
+│   │   └── TaskList.jsx          Task rows with complete and delete actions
+│   ├── pages/
+│   │   ├── About.jsx             About page
+│   │   ├── Contact.jsx           Contact and submission links page
+│   │   ├── Dashboard.jsx         Overview page with stats and recent tasks
+│   │   └── TasksPage.jsx         Full task manager page
+│   ├── api.js                    Fetch wrapper using VITE_API_URL
+│   ├── App.jsx                   Shared state, page switching, API mutations
+│   ├── main.jsx                  React root and StrictMode mount
+│   ├── styles.css                Global styles and responsive layouts
+│   └── useHashRoute.js           Hash router for the four pages
+├── .env.example                  Local API URL template
+├── .gitignore                    Files and folders ignored by Git
+├── DEPLOYMENT-STEPS.txt          Deployment and submission checklist
+├── index.html                    HTML shell and #root element
+├── package.json                  Frontend scripts and dependencies
+├── package-lock.json             Frontend dependency lockfile
+├── README.md                     Project documentation
+├── vercel.json                   Routes /api/* to the serverless function
+└── vite.config.js                Vite and React plugin configuration
 ```
+
+### Request Flow
+
+```text
+Browser
+  │
+  │  React pages render from src/pages/
+  │  src/api.js calls fetch(`${VITE_API_URL}/tasks...`)
+  ▼
+Vercel route /api/*
+  │  vercel.json rewrites the request
+  ▼
+api/index.js
+  │  exports the same Express app used locally
+  ▼
+backend/app.js
+  │  REST routes: /api/health, /api/stats, /api/tasks
+  ▼
+In-memory tasks[]
+```
+
+Locally, `backend/server.js` starts `backend/app.js` on port `5000`, and `.env` points `src/api.js` to `http://localhost:5000/api`. On Vercel, `VITE_API_URL=/api` keeps all browser requests on the same origin.
+
+### What Each Area Owns
+
+| Area | Files | Responsibility |
+| --- | --- | --- |
+| App shell | `index.html`, `src/main.jsx`, `src/App.jsx` | Mounts React, stores shared task state, and chooses the active page. |
+| Pages | `src/pages/*.jsx` | Four screens: Dashboard, Tasks, About, and Contact. |
+| Shared UI | `src/components/*.jsx` | Header, form, filter chips, and task rows reused by pages. |
+| API client | `src/api.js` | One fetch helper that adds the API base URL and handles errors. |
+| Routing | `src/useHashRoute.js` | Reads `#/dashboard`, `#/tasks`, `#/about`, and `#/contact`. |
+| Backend app | `backend/app.js`, `backend/data/tasks.js` | Express routes, validation, statistics, and seed tasks. |
+| Local server | `backend/server.js` | Starts the same Express app for development on port 5000. |
+| Deployment wiring | `api/index.js`, `vercel.json` | Serves the Express app as a Vercel serverless function. |
 
 ## Local Development
 
